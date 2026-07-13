@@ -8,6 +8,25 @@ assembled from fragments in `changelog.d/` with
 
 <!-- scriv-insert-here -->
 
+<a id='changelog-v0.3.0'></a>
+## v0.3.0 - 2026-07-13
+
+### Added
+
+- `scripts/run`: an OpenResty demo runner that serves the compiled dist under
+  `content_by_lua`.
+
+### Changed
+
+- Migrated to the new spago (`spago.yaml` + the published Lua package set) and
+  fixed the push-CI trigger so it runs on `main`.
+
+- `say` and `Lua.Ngx.Http.Status.set` are backed by `EffectFn1` foreigns
+  (`sayImpl`, `setImpl`) behind thin public wrappers; the public API is
+  unchanged. A saturated `say s` / `set st` in compiled code is now a single
+  direct Lua call with no per-call thunk allocation (previously two calls
+  and a fresh closure per invocation).
+
 ## v0.2.0 - 2024-04-16
 
 ### Changed
