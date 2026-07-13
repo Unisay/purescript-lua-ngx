@@ -2,6 +2,7 @@ module Lua.Ngx.Http.Status where
 
 import Data.Unit (Unit)
 import Effect (Effect)
+import Effect.Uncurried (EffectFn1, runEffectFn1)
 
 foreign import data Status :: Type
 
@@ -42,5 +43,9 @@ foreign import gatewayTimeout :: Status
 foreign import versionNotSupported :: Status
 foreign import insufficientStorage :: Status
 
-foreign import set :: Status -> Effect Unit
+foreign import setImpl :: EffectFn1 Status Unit
+
+set :: Status -> Effect Unit
+set = runEffectFn1 setImpl
+
 foreign import get :: Effect Status

@@ -36,5 +36,5 @@ return {
   versionNotSupported = (ngx.HTTP_VERSION_NOT_SUPPORTED),
   insufficientStorage = (ngx.HTTP_INSUFFICIENT_STORAGE),
   get = (function() return ngx.status end),
-  set = (function(status) return function() ngx.status = status end end)
+  setImpl = (function(status) ngx.status = status end)
 }
